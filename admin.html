@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>لوحة التحكم</h1></header>
+<main class="card">
+<nav class="tabs">
+  <button class="tab active" data-tab="ads">الإعلانات</button>
+  <button class="tab" data-tab="honor">لوحة الشرف</button>
+  <button class="tab" data-tab="links">الروابط</button>
+</nav>
+
+<section id="tab-ads" class="tab-content">
+  <h3>إضافة إعلان</h3>
+  <textarea id="adText" rows="4" placeholder="اكتب الإعلان هنا..."></textarea>
+  <button onclick="saveAd()">نشر الإعلان</button>
+</section>
+
+<section id="tab-honor" class="tab-content hidden">
+  <h3>إضافة إلى لوحة الشرف</h3>
+  <input id="honName" placeholder="اسم الفريق">
+  <input id="honCenter" placeholder="المركز">
+  <button onclick="saveHonor()">حفظ اللوحة</button>
+</section>
+
+<section id="tab-links" class="tab-content hidden">
+  <h3>الروابط</h3>
+  <input placeholder="رابط الجدول">
+  <input placeholder="رابط الإجازات">
+  <input placeholder="رابط التشييك اليومي">
+  <input placeholder="رابط المناوبات">
+  <input placeholder="رابط الإقتراحات">
+  <button>حفظ التغييرات</button>
+</section>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.add('hidden'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+btn.dataset.tab).classList.remove('hidden');
+ };
+});
+</script>
+</body>
+</html>
